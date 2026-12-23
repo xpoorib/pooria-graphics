@@ -1,0 +1,9 @@
+{
+  "name": "graphics",
+  "version": "0.1.0",
+  "description": "POORIA Graphics — the official graphics development framework for the POORIA language: software 2D/3D rasterizer, vector canvas, image composition, textures, vector fonts, expression shaders, depth-buffered render targets, and PPM/BMP/PNG export.",
+  "repository": "https://github.com/xpoorib/pooria-graphics",
+  "main": "src/Graphics.por",
+  "pooria": ">=0.1.0",
+  "keywords": ["graphics", "canvas", "image", "shader", "3d", "mesh", "rendering", "png", "software-rasterizer"]
+}
