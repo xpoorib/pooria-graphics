@@ -1,0 +1,6 @@
+.build/
+bin/
+examples/*.png
+tests/*.ppm
+tests/*.png
+*.o

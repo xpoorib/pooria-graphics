@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    name: C core (gcc, ASan/UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run C tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -O1 -g tests/c/test_pgx.c \
+            native/pgx_core.c native/pgx_image.c native/pgx_canvas.c \
+            native/pgx_font.c native/pgx_shader.c native/pgx_mesh.c -lm -o /tmp/pgx_test
+          /tmp/pgx_test
+      - name: Sanitizer run
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined \
+            -fno-omit-frame-pointer tests/c/test_pgx.c \
+            native/pgx_core.c native/pgx_image.c native/pgx_canvas.c \
+            native/pgx_font.c native/pgx_shader.c native/pgx_mesh.c -lm -o /tmp/pgx_test_asan
+          ASAN_OPTIONS=detect_leaks=1 /tmp/pgx_test_asan
+
+  por:
+    name: POORIA tests (por-pgx)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build por-pgx
+        run: ./tools/build.sh
+      - name: Run POORIA test suite
+        run: ./bin/por-pgx test
+      - name: Run examples
+        run: |
+          ./bin/por-pgx run examples/vector.por
+          ./bin/por-pgx run examples/image_edit.por
+          ./bin/por-pgx run examples/data_viz.por
+          ./bin/por-pgx run examples/shader.por
+          ./bin/por-pgx run examples/render_3d.por
+          rm -f examples/*.png

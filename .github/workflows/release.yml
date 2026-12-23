@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build por-pgx
+        run: ./tools/build.sh
+      - name: Test before release
+        run: |
+          ./bin/por-pgx test
+          gcc -std=c11 -Wall -Wextra -Werror -O1 -g tests/c/test_pgx.c \
+            native/pgx_core.c native/pgx_image.c native/pgx_canvas.c \
+            native/pgx_font.c native/pgx_shader.c native/pgx_mesh.c -lm -o /tmp/pgx_test
+          /tmp/pgx_test
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp bin/por-pgx dist/
+          cp -r src docs examples tests bench registry pooria.json LICENSE README.md dist/
+          tar -czf "dist/pooria-graphics-${{ github.ref_name }}.tar.gz" -C dist .
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "dist/pooria-graphics-*.tar.gz"
