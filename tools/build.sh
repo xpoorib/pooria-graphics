@@ -4,7 +4,7 @@
 #   1. clone/pin          xpoorib/pooria-language at POORIA_LANGUAGE_REF
 #                         into .build/pooria-language (gitignored).
 #   2. copy               native/*.c, native/*.h into the checkout's src/,
-#                         and src/*.por into the checkout's lib/ so the
+#                         and src/*.pooria into the checkout's lib/ so the
 #                         standard embed.py step makes `use Graphics.`
 #                         (and friends) work everywhere without paths.
 #   3. patch              tools/patch_language.py (native_find hook +
@@ -51,7 +51,7 @@ log "language: $(git -C "$BUILD_DIR" rev-parse --short HEAD)"
 # this repository's native/ and src/ trees.
 rm -f "$BUILD_DIR"/src/pgx_*.c "$BUILD_DIR"/src/pgx_*.h
 cp "$ROOT"/native/pgx_*.c "$ROOT"/native/pgx_*.h "$ROOT"/native/pgx.h "$BUILD_DIR/src/"
-cp "$ROOT"/src/*.por "$BUILD_DIR/lib/"
+cp "$ROOT"/src/*.pooria "$BUILD_DIR/lib/"
 
 python3 "$ROOT/tools/patch_language.py" "$BUILD_DIR"
 
@@ -67,7 +67,7 @@ EXE=""
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*) EXE=".exe" ;;
 esac
-TMP="$ROOT/bin/.por-pgx.new.$$"
+TMP="$ROOT/bin/.pooria-pgx.new.$$"
 cp "$SRC_BIN" "$TMP"
 chmod +x "$TMP"
 mv -f "$TMP" "$ROOT/bin/por-pgx$EXE"

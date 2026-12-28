@@ -23,7 +23,7 @@ consistent POORIA API.
 
 ```sh
 make            # build bin/por-pgx
-./bin/por-pgx run examples/vector.por
+./bin/por-pgx run examples/vector.pooria
 ```
 
 ```pooria

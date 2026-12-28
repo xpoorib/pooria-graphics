@@ -169,7 +169,7 @@ make bench      # software-backend timings
 
 The build follows the pooria-ui precedent: `tools/build.sh` clones
 `pooria-language` at a pinned commit, copies `native/pgx_*.c` into
-its `src/` and `src/*.por` into its `lib/`, applies the reviewable
+its `src/` and `src/*.pooria` into its `lib/`, applies the reviewable
 hook in `tools/patch_language.py`, and runs `make por`. The C core
 (`native/pgx_*.c` minus `pgx_native.c`) builds standalone with plain
 gcc — no cmake, no GPU, no network beyond the pinned checkout.

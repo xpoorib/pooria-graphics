@@ -22,15 +22,15 @@ test-por: build
 	./bin/por-pgx test
 
 examples: build
-	./bin/por-pgx run examples/vector.por
-	./bin/por-pgx run examples/image_edit.por
-	./bin/por-pgx run examples/data_viz.por
-	./bin/por-pgx run examples/shader.por
-	./bin/por-pgx run examples/render_3d.por
+	./bin/por-pgx run examples/vector.pooria
+	./bin/por-pgx run examples/image_edit.pooria
+	./bin/por-pgx run examples/data_viz.pooria
+	./bin/por-pgx run examples/shader.pooria
+	./bin/por-pgx run examples/render_3d.pooria
 	rm -f examples/*.png
 
 bench: build
-	./bin/por-pgx run bench/bench.por
+	./bin/por-pgx run bench/bench.pooria
 
 clean:
 	rm -rf .build bin examples/*.png tests/*.ppm tests/*.png
