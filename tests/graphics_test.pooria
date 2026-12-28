@@ -1,5 +1,5 @@
 # Native graphics tests: the software backend via the POORIA API.
-# Run with `por-pgx test` (or `por-pgx run tests/graphics_test.por`).
+# Run with `por-pgx test` (or `por-pgx run tests/graphics_test.pooria`).
 use Color.
 use Canvas.
 use Image.

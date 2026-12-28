@@ -1,4 +1,4 @@
-# Software-backend benchmarks. Run: por-pgx run bench/bench.por
+# Software-backend benchmarks. Run: por-pgx run bench/bench.pooria
 # Reports the POORIA-side timings recorded by Profiler.measure.
 use Canvas.
 use Color.

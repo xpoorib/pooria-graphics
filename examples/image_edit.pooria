@@ -1,5 +1,5 @@
 # Image editing pipeline: invert, grayscale, blur, blend, export.
-# Run with: por-pgx run examples/image_edit.por
+# Run with: por-pgx run examples/image_edit.pooria
 use Image.
 use Color.
 
